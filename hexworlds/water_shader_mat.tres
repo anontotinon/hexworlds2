@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dwifjhp3u7ega"]
+
+[ext_resource type="Shader" uid="uid://c8px4vuvedt1b" path="res://water_shader.tres" id="1_ey58j"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ey58j")

@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3 uid="uid://dnq3h174ix525"]
+
+[ext_resource type="Script" uid="uid://dqurkowgavld7" path="res://camera_3d.gd" id="1_3h184"]
+[ext_resource type="Script" uid="uid://v72yuspxym04" path="res://sandbox.gd" id="1_cojph"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_3h184"]
+sky_curve = 0.22735739
+
+[sub_resource type="Sky" id="Sky_cojph"]
+sky_material = SubResource("ProceduralSkyMaterial_3h184")
+
+[sub_resource type="Environment" id="Environment_3h184"]
+background_mode = 2
+sky = SubResource("Sky_cojph")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cojph"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3h184"]
+material = SubResource("StandardMaterial3D_cojph")
+
+[node name="Sandbox" type="Node3D"]
+script = ExtResource("1_cojph")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3h184")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, 0.8884491, 0.4589752, 0, -0.4589752, 0.8884491, 1.7177944, 4.056422, 6.31095)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 0, 0)
+script = ExtResource("1_3h184")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3h184")
